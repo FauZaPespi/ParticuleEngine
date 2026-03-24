@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "I+4xm0InllI=",
+  "success": true,
+  "projectFilePath": "Z:\\source\\repo\\ParticuleEngine\\ParticuleEngine.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\oscar_clv\\.nuget\\packages\\raylib-cs\\7.0.2\\raylib-cs.7.0.2.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Une erreur s’est produite lors de l’obtention des données de vulnérabilité du package\u00A0: Impossible de charger l'index de service pour la source https://api.nuget.org/v3/index.json.",
+      "projectPath": "Z:\\source\\repo\\ParticuleEngine\\ParticuleEngine.csproj",
+      "warningLevel": 1,
+      "filePath": "Z:\\source\\repo\\ParticuleEngine\\ParticuleEngine.csproj",
+      "targetGraphs": []
+    }
+  ]
+}
