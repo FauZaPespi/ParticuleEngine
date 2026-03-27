@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ParticuleEngine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3ad9039da625abb489470b10681c1d39203ede61")]
 [assembly: System.Reflection.AssemblyProductAttribute("ParticuleEngine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ParticuleEngine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
