@@ -22,8 +22,12 @@ namespace ParticuleEngine
             // I create the window 
             Raylib.InitWindow(height, width, "-- Particule Engine v0.0.1 --");
 
-            RenderManager.GetInstance().AddEntity(new Star(WindowHelper.CenterWindow(height, width), 3, Color.White, 100, new Vector2(0, 0.001f)));
-            RenderManager.GetInstance().AddEntity(new Star(WindowHelper.CenterWindow(height + 255, width), 3, Color.White, 1, new Vector2(-0.01f, -0.1f)));
+            RenderManager.GetInstance()
+                .AddComponent(new TextComponent("Particule Engine", new Vector2(10, 10), 20, Color.White));
+            RenderManager.GetInstance().AddEntity(new Star(WindowHelper.CenterWindow(height, width), 3, Color.White,
+                100, new Vector2(0, 0.001f)));
+            RenderManager.GetInstance().AddEntity(new Star(WindowHelper.CenterWindow(height + 255, width), 3,
+                Color.White, 1, new Vector2(-0.00f, -0.0f)));
 
             // The main loop of the app
             while (!Raylib.WindowShouldClose())
@@ -31,29 +35,39 @@ namespace ParticuleEngine
                 // LOGIC
                 Star heaviest = (Star)Utils.Math.GetHeaviestStar(RenderManager.GetInstance().GetStars());
 
-                RenderManager.GetInstance().ApplyEffect((s) => {
+                RenderManager.GetInstance().ApplyEffect((s) =>
+                {
                     if (s != heaviest && heaviest != null)
                     {
                         Utils.Math.ApplyGravity(heaviest, s);
-                    } else
-                    {
-                        heaviest.Velocity -= heaviest.Velocity;
                     }
-                        return true;
+                    else
+                    {
+                        //Utils.Math.ApplyGravity(heaviest, s);
+                        //heaviest.Velocity -= heaviest.Velocity;
+                    }
+
+                    return true;
                 });
 
                 if (Raylib.IsMouseButtonDown(MouseButton.Left))
                 {
-                    heaviest.Pos = Raylib.GetMousePosition();
+                    Entity.Create(new Star(Raylib.GetMousePosition(), 3, Color.White, 100,
+                        new Vector2(0.000f, 0.000f)));
                 }
 
-                RenderManager.GetInstance().ApplyEffect((s) => { s.Pos += s.Velocity; return true; });
+                RenderManager.GetInstance().ApplyEffect((s) =>
+                {
+                    s.Pos += s.Velocity;
+                    return true;
+                });
 
 
                 // DRAWING
                 Raylib.BeginDrawing();
                 Raylib.ClearBackground(Color.Black);
                 RenderManager.GetInstance().RenderEntites();
+                RenderManager.GetInstance().RenderComponents();
                 Raylib.EndDrawing();
             }
 

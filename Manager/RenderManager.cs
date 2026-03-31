@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ParticuleEngine.Model.UI;
 
 namespace ParticuleEngine.Manager
 {
@@ -12,6 +13,7 @@ namespace ParticuleEngine.Manager
     {
         private static RenderManager _instance = null;
         private static List<Entity> entites = null;
+        private static List<IComponent> components = null;
 
         /// <summary>
         /// Retrieve the instance of the RenderManager
@@ -27,6 +29,7 @@ namespace ParticuleEngine.Manager
         private RenderManager()
         {
             entites = new List<Entity>();
+            components = new List<IComponent>();
         }
 
         /// <summary>
@@ -38,18 +41,37 @@ namespace ParticuleEngine.Manager
             entites.Add(e);
         }
 
+        public void AddComponent(IComponent c)
+        {
+            components.Add(c);
+        }
+
         /// <summary>
         /// Remove from the entites list an entity based on his Id
         /// </summary>
         /// <param name="i">Id of the entity</param>
-        public void RemoveById(int i)
+        public void RemoveEById(int i)
         {
             entites.Remove(entites.Where(x => x.Id == i).First());
+        }
+
+        /// <summary>
+        /// Remove from the components list an component based on his Id
+        /// </summary>
+        /// <param name="i">Id of the entity</param>
+        public void RemoveCById(int i)
+        {
+            components.Remove(components.Where(x => x.Id == i).First());
         }
 
         public List<Entity> GetEntities()
         {
             return entites;
+        }
+
+        public List<IComponent> GetComponents()
+        {
+            return components;
         }
 
         public List<Star> GetStars()
@@ -72,7 +94,6 @@ namespace ParticuleEngine.Manager
         {
             foreach (Entity e in entites)
             {
-                Console.WriteLine($"Entity: {e.Id} is rendering at X = {e.Pos.X} Y = {e.Pos.Y}");
                 this.RenderEntity(e);
             }
         }
@@ -84,6 +105,26 @@ namespace ParticuleEngine.Manager
         public void RenderEntity(Entity e)
         {
             Raylib.DrawCircle((int)e.Pos.X, (int)e.Pos.Y, e.Size, e.Color);
+        }
+
+        public void RenderComponents()
+        {
+            foreach (IComponent component in components)
+            {
+                RenderComponent((dynamic)component);
+            }
+        }
+
+        public void RenderComponent(TextComponent component)
+        {
+            Console.WriteLine("Drawing real text");
+            Raylib.DrawText(component.Text, (int)component.Position.X, (int)component.Position.Y, (int)component.Scale, component.Color);
+        }
+
+        public void RenderComponent(IComponent component)
+        {
+            Console.WriteLine("Nothing is drew");
+            // Nothing
         }
     }
 }

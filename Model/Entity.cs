@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using ParticuleEngine.Manager;
 
 namespace ParticuleEngine.Model
 {
@@ -21,6 +23,15 @@ namespace ParticuleEngine.Model
             Pos = _pos;
             Size = _size;
             Color = _color;
+        }
+
+        /// <summary>
+        /// Permet de créer une entité et l'Ajouter au renderManger facilement
+        /// </summary>
+        /// <param name="_entity">L'entité à créer</param>
+        public static void Create(Entity _entity)
+        {
+            RenderManager.GetInstance().AddEntity(_entity);
         }
     }
 }

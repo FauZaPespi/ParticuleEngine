@@ -20,3 +20,4 @@ Z:\source\repo\ParticuleEngine\obj\Debug\net9.0\refint\ParticuleEngine.dll
 Z:\source\repo\ParticuleEngine\obj\Debug\net9.0\ParticuleEngine.pdb
 Z:\source\repo\ParticuleEngine\obj\Debug\net9.0\ParticuleEngine.genruntimeconfig.cache
 Z:\source\repo\ParticuleEngine\obj\Debug\net9.0\ref\ParticuleEngine.dll
+Z:\source\repo\ParticuleEngine\obj\Debug\net9.0\ParticuleEngine.sourcelink.json
